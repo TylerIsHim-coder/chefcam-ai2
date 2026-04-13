@@ -1,0 +1,22 @@
+# Blueprint: https://render.com/docs/blueprint-spec
+# Deploy the ChefCam API from the `server` subdirectory.
+
+services:
+  - type: web
+    name: chefcam-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GOOGLE_SEARCH_API_KEY
+        sync: false
+      - key: GOOGLE_CSE_ID
+        sync: false
+      - key: CHEFCAM_PROXY_SECRET
+        generateValue: true
